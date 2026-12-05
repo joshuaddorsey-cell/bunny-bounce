@@ -653,3 +653,63 @@ footer {
     height: 53px;
   }
 }
+
+/* Difficulty is chosen before a run; Hard keeps the same physics without aiming aids. */
+.mode-picker {
+  display: flex;
+  gap: 8px;
+  width: min(310px, 100%);
+  margin: 8px auto 16px;
+}
+.mode-picker button {
+  flex: 1;
+  border: 2px solid #ffffffaa;
+  border-radius: 14px;
+  padding: 10px 5px;
+  background: #ffffff66;
+  color: #466371;
+}
+.mode-picker button[aria-pressed="true"] {
+  background: #fff6dd;
+  border-color: #6a8e8b;
+  box-shadow: 0 3px 0 #6a8e8b;
+}
+.mode-picker strong {
+  display: block;
+  font-size: 14px;
+}
+.mode-picker button span {
+  font-size: 9px;
+  display: block;
+  margin-top: 3px;
+}
+.mode-badge {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #527986;
+}
+.text-button {
+  border: 0;
+  background: transparent;
+  color: #53717c;
+  font-size: 12px;
+  text-decoration: underline;
+  margin-top: 17px;
+}
+@media (max-height: 760px) {
+  .hero-bunny,
+  .hero-bunny img {
+    height: 65px;
+    width: 65px;
+  }
+  .mode-picker {
+    margin: 4px auto 13px;
+  }
+  .intro-footer {
+    margin-top: 13px;
+  }
+  h1 {
+    font-size: 62px;
+  }
+}

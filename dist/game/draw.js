@@ -210,6 +210,7 @@ export function createRenderer(canvas) {
       time = 0,
       heldSeconds = null,
       aimVelocity = null,
+      showGuides = true,
       decorative = false,
     } = {},
   ) {
@@ -233,7 +234,12 @@ export function createRenderer(canvas) {
       carrot(item.x, item.y + float, Math.sin(time + item.phase) * 0.12);
     }
 
-    if (world.bunny.onBall !== null && !decorative && aimVelocity) {
+    if (
+      showGuides &&
+      world.bunny.onBall !== null &&
+      !decorative &&
+      aimVelocity
+    ) {
       const velocity = aimVelocity;
       const landing = predictLanding(world, velocity);
       const duration = landing

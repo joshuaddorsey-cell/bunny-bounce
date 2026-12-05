@@ -10,6 +10,8 @@ You independently control **height** and **forward speed**. Adjust the two slide
 
 ## Run locally
 
+Choose **Classic** for trajectory dots and a landing target, or **Hard** for the same physics with no aiming guides. Each mode has its own local best score. Difficulty is chosen before a run.
+
 Requires Node.js 20 or newer. No packages need installing.
 
 ```sh

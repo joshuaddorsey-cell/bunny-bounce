@@ -39,7 +39,8 @@
       </header>
       <section class="hud" aria-label="Game score">
         <div class="scorebox">
-          <span class="eyebrow">SCORE</span><strong id="score">0</strong>
+          <span class="eyebrow">SCORE</span><strong id="score">0</strong
+          ><span id="modeBadge" class="mode-badge">CLASSIC</span>
         </div>
         <div class="mini">
           <span class="carrot-icon">🥕</span><strong id="carrots">0</strong
@@ -61,6 +62,14 @@
           <div class="hero-bunny" aria-hidden="true">
             <img src="icon.svg" alt="" />
           </div>
+          <div class="mode-picker" role="group" aria-label="Game difficulty">
+            <button id="classicMode" aria-pressed="true">
+              <strong>Classic</strong><span>Dots + landing target</span>
+            </button>
+            <button id="hardMode" aria-pressed="false">
+              <strong>Hard</strong><span>No guides. Trust your hop.</span>
+            </button>
+          </div>
           <button id="play" class="primary">
             Let’s bounce <span>▶</span>
           </button>
@@ -75,7 +84,7 @@
       </section>
       <section id="end" class="overlay hidden">
         <div class="result">
-          <span class="pill">EVERY BUNNY FALLS SOMETIMES</span>
+          <span class="pill" id="endMode">EVERY BUNNY FALLS SOMETIMES</span>
           <h2>One more<br /><em>bounce?</em></h2>
           <p id="endMessage">
             Those carrots aren’t going to collect themselves.
@@ -91,6 +100,7 @@
             <div><strong id="finalTime">0s</strong><span>survived</span></div>
           </div>
           <button id="again" class="primary">Hop back in <span>↻</span></button>
+          <button id="changeMode" class="text-button">Change mode</button>
           <p class="best-line">
             BEST <strong id="best">0</strong> <span>·</span> MAKE YOUR NEXT LEAP
             COUNT

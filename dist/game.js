@@ -11,6 +11,7 @@ let inputPointer = null;
 let pointerOrigin = null;
 let settings = { height: 0.5, speed: 0.38 };
 let best = 0;
+let difficulty = "classic";
 let soundEnabled = false;
 let audio;
 let lastFrame = performance.now();
@@ -18,12 +19,33 @@ let animationTime = 0;
 let toastUntil = 0;
 let bonusUntil = 0;
 
-try {
-  best = Number(localStorage.getItem("bunny-bounce-best")) || 0;
-} catch {
-  /* Private browsing can disallow storage. */
+function loadBest() {
+  best = 0;
+  try {
+    const saved = localStorage.getItem("bunny-bounce-best-" + difficulty);
+    const legacy =
+      difficulty === "classic" ? localStorage.getItem("bunny-bounce-best") : 0;
+    best = Number(saved ?? legacy) || 0;
+  } catch {
+    /* Private browsing can disallow storage. */
+  }
+  element("hudBest").textContent = best;
 }
-element("hudBest").textContent = best;
+
+function selectMode(mode) {
+  difficulty = mode;
+  element("classicMode").setAttribute(
+    "aria-pressed",
+    String(mode === "classic"),
+  );
+  element("hardMode").setAttribute("aria-pressed", String(mode === "hard"));
+  element("modeBadge").textContent = mode === "hard" ? "HARD MODE" : "CLASSIC";
+  loadBest();
+}
+element("classicMode").addEventListener("click", () => selectMode("classic"));
+element("hardMode").addEventListener("click", () => selectMode("hard"));
+element("changeMode").addEventListener("click", () => showScreen("intro"));
+selectMode("classic");
 
 function showScreen(next) {
   screen = next;
@@ -76,7 +98,7 @@ function finishGame() {
   const previousBest = best;
   best = Math.max(best, world.score);
   try {
-    localStorage.setItem("bunny-bounce-best", String(best));
+    localStorage.setItem("bunny-bounce-best-" + difficulty, String(best));
   } catch {
     /* Scores still work without storage. */
   }
@@ -85,6 +107,10 @@ function finishGame() {
   element("finalHops").textContent = world.hops;
   element("finalTime").textContent = Math.floor(world.activeSeconds) + "s";
   element("best").textContent = best;
+  element("endMode").textContent =
+    difficulty === "hard"
+      ? "HARD MODE · NO GUIDES, ALL GUTS"
+      : "CLASSIC · EVERY BUNNY FALLS SOMETIMES";
   element("hudBest").textContent = best;
   element("record").textContent =
     world.score > previousBest
@@ -92,7 +118,9 @@ function finishGame() {
       : "A LITTLE PRACTICE GOES A LONG WAY";
   element("endMessage").textContent =
     world.hops === 0
-      ? "Adjust height and speed. Aim for the green landing ring."
+      ? difficulty === "hard"
+        ? "Try adjusting height and speed. You’ll find your rhythm."
+        : "Adjust height and speed. Aim for the green landing ring."
       : "Those carrots aren’t going to collect themselves.";
   heldSeconds = null;
   inputPointer = null;
@@ -283,6 +311,7 @@ function frame(now) {
     time: animationTime,
     heldSeconds,
     aimVelocity: velocityForSettings(settings),
+    showGuides: difficulty === "classic",
     decorative: screen === "intro",
   });
   requestAnimationFrame(frame);
