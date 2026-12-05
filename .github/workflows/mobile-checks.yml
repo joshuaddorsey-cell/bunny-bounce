@@ -32,30 +32,9 @@ jobs:
       - name: Launch simulator and capture native app
         run: |
           DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(x["udid"] for group in reversed(list(d["devices"].values())) for x in group if "iPhone" in x["name"]))')
-          xcrun simctl boot "$DEVICE"
-          xcrun simctl bootstatus "$DEVICE" -b
-          xcrun simctl install "$DEVICE" build/simulator/Build/Products/Debug-iphonesimulator/App.app
-          mkdir -p build/screenshots
-          SIMCTL_CHILD_BUNNY_VERIFY=1 xcrun simctl launch --console "$DEVICE" com.josh.bunnybounce > native-launch.log 2>&1 &
-          sleep 60
-          xcrun simctl io "$DEVICE" screenshot build/screenshots/iphone-launch.png
-          sleep 20
-          xcrun simctl io "$DEVICE" screenshot build/screenshots/iphone-game.png
-          cat native-launch.log
-          grep 'BUNNY_READY 1' native-launch.log
-          xcrun simctl spawn "$DEVICE" launchctl list | grep com.josh.bunnybounce
-          xcrun simctl shutdown "$DEVICE"
+          bash tools/capture-ios.sh "$DEVICE" iphone
           IPAD=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(x["udid"] for group in reversed(list(d["devices"].values())) for x in group if "iPad Pro 13" in x["name"]))')
-          xcrun simctl boot "$IPAD"
-          xcrun simctl bootstatus "$IPAD" -b
-          xcrun simctl install "$IPAD" build/simulator/Build/Products/Debug-iphonesimulator/App.app
-          SIMCTL_CHILD_BUNNY_VERIFY=1 xcrun simctl launch --console "$IPAD" com.josh.bunnybounce > ipad-launch.log 2>&1 &
-          sleep 60
-          xcrun simctl io "$IPAD" screenshot build/screenshots/ipad-launch.png
-          sleep 20
-          xcrun simctl io "$IPAD" screenshot build/screenshots/ipad-game.png
-          cat ipad-launch.log
-          grep 'BUNNY_READY 1' ipad-launch.log
+          bash tools/capture-ios.sh "$IPAD" ipad
       - name: Compile unsigned device release and inspect privacy resources
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/device CODE_SIGNING_ALLOWED=NO build > device-build.log 2>&1 || { tail -100 device-build.log; exit 1; }
@@ -71,6 +50,6 @@ jobs:
             build/screenshots
             simulator-build.log
             device-build.log
-            native-launch.log
+            iphone-launch.log
             ipad-launch.log
           retention-days: 14
