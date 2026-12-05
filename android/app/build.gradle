@@ -25,7 +25,12 @@ android {
     signingConfigs {
         if (signingFile?.exists()) {
             release {
-                storeFile new File(signingFile.parentFile, signingProperties['storeFile'])
+                def keyFile = new File(signingProperties['storeFile'])
+                if (!keyFile.isAbsolute()) {
+                    keyFile = new File(signingFile.parentFile, signingProperties['storeFile'])
+                    if (!keyFile.exists()) keyFile = new File(signingFile.parentFile, 'app/' + signingProperties['storeFile'])
+                }
+                storeFile keyFile
                 storePassword signingProperties['storePassword']
                 keyAlias signingProperties['keyAlias']
                 keyPassword signingProperties['keyPassword']

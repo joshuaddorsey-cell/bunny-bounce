@@ -2,7 +2,8 @@
 
 ## Identity
 
-- Display name: Bunny Bounce
+- Store title: Bunny Bounce: Carrot Quest (approved by the owner)
+- Phone display name: Bunny Bounce
 - Android application ID and proposed Apple bundle ID: `com.josh.bunnybounce`
 - Version: 1.0 / build 1
 - Category: Games / Casual (Apple secondary: Action)
@@ -22,6 +23,7 @@ Hop across colorful bouncy balls, collect floating carrots, and explore eight in
 - Hard mode with no guides: trust your timing and your hop.
 - Carrot points, landing points, and bonuses for time spent hopping.
 - Separate local best scores and level unlocks for each mode.
+- Optional original music and independently controlled sound effects.
 - Play offline. No ads, accounts, or in-app purchases.
 
 Six successful landings complete a level. Reach Moonlight Summit and see how far your bunny can go.

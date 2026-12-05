@@ -35,10 +35,14 @@ jobs:
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE" -b
           xcrun simctl install "$DEVICE" build/simulator/Build/Products/Debug-iphonesimulator/App.app
-          xcrun simctl launch "$DEVICE" com.josh.bunnybounce
-          sleep 8
           mkdir -p build/screenshots
+          SIMCTL_CHILD_BUNNY_VERIFY=1 xcrun simctl launch --console "$DEVICE" com.josh.bunnybounce > native-launch.log 2>&1 &
+          sleep 60
           xcrun simctl io "$DEVICE" screenshot build/screenshots/iphone-launch.png
+          sleep 20
+          xcrun simctl io "$DEVICE" screenshot build/screenshots/iphone-game.png
+          cat native-launch.log
+          grep 'BUNNY_READY 1' native-launch.log
           xcrun simctl spawn "$DEVICE" launchctl list | grep com.josh.bunnybounce
       - name: Compile unsigned device release and inspect privacy resources
         run: |
@@ -55,4 +59,5 @@ jobs:
             build/screenshots
             simulator-build.log
             device-build.log
+            native-launch.log
           retention-days: 14
