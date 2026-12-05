@@ -537,7 +537,7 @@ footer {
   .hud {
     left: 23px;
     right: 23px;
-    top: 96px;
+    top: max(96px, calc(env(safe-area-inset-top) + 76px));
   }
   .scorebox strong {
     font-size: 43px;
@@ -613,7 +613,7 @@ footer {
     margin-bottom: 18px;
   }
   .hud {
-    top: 83px;
+    top: max(83px, calc(env(safe-area-inset-top) + 70px));
   }
   .scorebox strong {
     font-size: 35px;
@@ -775,7 +775,7 @@ footer {
 }
 @media (max-width: 600px) {
   .level-hud {
-    top: 177px;
+    top: max(177px, calc(env(safe-area-inset-top) + 157px));
     left: 23px;
   }
   .level-hud strong {
