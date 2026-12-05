@@ -6,7 +6,7 @@ This repository contains a playable browser proof of concept for a future mobile
 
 ## Play
 
-Hold the hop button (or the game screen) to aim. Release to jump. A longer hold makes a longer jump. On a keyboard, hold and release Space. Press P to pause.
+You independently control **height** and **forward speed**. Adjust the two sliders, then tap Hop. Or hold the game screen/button and drag: up/down changes height, left/right changes speed. Release to jump. The dotted path updates live; a green ring marks a predicted landing. On a keyboard, release Space to hop with your selected settings. Press P to pause.
 
 ## Run locally
 

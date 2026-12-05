@@ -1,11 +1,138 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#bce4ed"><meta name="description" content="Little bunny. Big leaps. Hop across bouncy balls, catch carrots, and stay above the clouds."><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><title>Bunny Bounce</title><link rel="stylesheet" href="style.css"></head>
-<body><main id="game" aria-label="Bunny Bounce game"><canvas id="world" aria-label="A bunny hopping between colorful bouncy balls"></canvas>
-<header><a class="brand" href="./" aria-label="Bunny Bounce home"><img src="icon.svg" alt="Little bunny icon"><span>BUNNY<br>BOUNCE<span class="edition">PLAYABLE PROTOTYPE</span></span></a><div class="tools"><button id="sound" aria-label="Turn sound on" title="Sound">♪<span class="slash">/</span></button><button id="pause" aria-label="Pause game" title="Pause">Ⅱ</button></div></header>
-<section class="hud" aria-label="Game score"><div class="scorebox"><span class="eyebrow">SCORE</span><strong id="score">0</strong></div><div class="mini"><span class="carrot-icon">🥕</span><strong id="carrots">0</strong><span class="divider"></span><span class="clock-icon">◷</span><strong id="time">0s</strong></div><div id="bonus" class="bonus">SURVIVAL BONUS +50</div></section>
-<div id="toast" role="status"></div>
-<section id="intro" class="overlay"><div class="intro-content"><div class="pill"><i></i> A LITTLE LEAP OF FAITH</div><h1>Bunny<br><span>Bounce<span class="spark">✦</span></span></h1><p class="subtitle">Big hops. Bouncy balls.<br>Just one more carrot.</p><div class="hero-bunny" aria-hidden="true"><img src="icon.svg" alt=""></div><button id="play" class="primary">Let’s bounce <span>▶</span></button><p class="instructions"><strong>Hold to aim. Release to hop.</strong><br>Longer hold = longer jump. Miss a ball? You fall!</p><div class="intro-footer"><span>🥕 CATCH CARROTS</span><span>✦ SURVIVE FOR BONUSES</span></div></div></section>
-<section id="end" class="overlay hidden"><div class="result"><span class="pill">EVERY BUNNY FALLS SOMETIMES</span><h2>One more<br><em>bounce?</em></h2><p id="endMessage">Those carrots aren’t going to collect themselves.</p><div class="result-score"><span class="eyebrow">YOUR SCORE</span><strong id="finalScore">0</strong><span id="record">PERSONAL BEST</span></div><div class="result-stats"><div><strong id="finalCarrots">0</strong><span>carrots</span></div><div><strong id="finalHops">0</strong><span>hops</span></div><div><strong id="finalTime">0s</strong><span>survived</span></div></div><button id="again" class="primary">Hop back in <span>↻</span></button><p class="best-line">BEST <strong id="best">0</strong> <span>·</span> MAKE YOUR NEXT LEAP COUNT</p></div></section>
-<section id="paused" class="overlay hidden"><div class="result"><span class="pill">TAKE A BREATHER</span><h2>Bunny<br><em>break.</em></h2><p>Your next carrot can wait.</p><button id="resume" class="primary">Keep bouncing <span>▶</span></button></div></section>
-<footer id="controls" class="hidden"><div class="hop-tip" id="hopTip">HOLD TO AIM · RELEASE TO HOP</div><button id="hop" aria-label="Hold to aim your jump, release to hop"><span id="hopFill"></span><span class="hop-label"><span class="hop-symbol">⌁</span><span id="hopText">HOLD TO HOP</span></span></button><div class="footer-meta"><span>FALLING IS PART OF THE FUN.</span><span>BEST <b id="hudBest">0</b></span></div></footer>
-<div class="desktop-hint">SPACE TO HOP <span>·</span> P TO PAUSE</div></main><script type="module" src="game.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#bce4ed" />
+    <meta
+      name="description"
+      content="Little bunny. Big leaps. Hop across bouncy balls, catch carrots, and stay above the clouds."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Bunny Bounce</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="game" aria-label="Bunny Bounce game">
+      <canvas
+        id="world"
+        aria-label="A bunny hopping between colorful bouncy balls"
+      ></canvas>
+      <header>
+        <a class="brand" href="./" aria-label="Bunny Bounce home"
+          ><img src="icon.svg" alt="Little bunny icon" /><span
+            >BUNNY<br />BOUNCE<span class="edition"
+              >PLAYABLE PROTOTYPE</span
+            ></span
+          ></a
+        >
+        <div class="tools">
+          <button id="sound" aria-label="Turn sound on" title="Sound">
+            ♪<span class="slash">/</span></button
+          ><button id="pause" aria-label="Pause game" title="Pause">Ⅱ</button>
+        </div>
+      </header>
+      <section class="hud" aria-label="Game score">
+        <div class="scorebox">
+          <span class="eyebrow">SCORE</span><strong id="score">0</strong>
+        </div>
+        <div class="mini">
+          <span class="carrot-icon">🥕</span><strong id="carrots">0</strong
+          ><span class="divider"></span><span class="clock-icon">◷</span
+          ><strong id="time">0s</strong>
+        </div>
+        <div id="bonus" class="bonus">SURVIVAL BONUS +50</div>
+      </section>
+      <div id="toast" role="status"></div>
+      <section id="intro" class="overlay">
+        <div class="intro-content">
+          <div class="pill"><i></i> A LITTLE LEAP OF FAITH</div>
+          <h1>
+            Bunny<br /><span>Bounce<span class="spark">✦</span></span>
+          </h1>
+          <p class="subtitle">
+            Big hops. Bouncy balls.<br />Just one more carrot.
+          </p>
+          <div class="hero-bunny" aria-hidden="true">
+            <img src="icon.svg" alt="" />
+          </div>
+          <button id="play" class="primary">
+            Let’s bounce <span>▶</span>
+          </button>
+          <p class="instructions">
+            <strong>You control height and speed.</strong><br />Adjust the
+            sliders or hold and drag. Release to hop!
+          </p>
+          <div class="intro-footer">
+            <span>🥕 CATCH CARROTS</span><span>✦ SURVIVE FOR BONUSES</span>
+          </div>
+        </div>
+      </section>
+      <section id="end" class="overlay hidden">
+        <div class="result">
+          <span class="pill">EVERY BUNNY FALLS SOMETIMES</span>
+          <h2>One more<br /><em>bounce?</em></h2>
+          <p id="endMessage">
+            Those carrots aren’t going to collect themselves.
+          </p>
+          <div class="result-score">
+            <span class="eyebrow">YOUR SCORE</span
+            ><strong id="finalScore">0</strong
+            ><span id="record">PERSONAL BEST</span>
+          </div>
+          <div class="result-stats">
+            <div><strong id="finalCarrots">0</strong><span>carrots</span></div>
+            <div><strong id="finalHops">0</strong><span>hops</span></div>
+            <div><strong id="finalTime">0s</strong><span>survived</span></div>
+          </div>
+          <button id="again" class="primary">Hop back in <span>↻</span></button>
+          <p class="best-line">
+            BEST <strong id="best">0</strong> <span>·</span> MAKE YOUR NEXT LEAP
+            COUNT
+          </p>
+        </div>
+      </section>
+      <section id="paused" class="overlay hidden">
+        <div class="result">
+          <span class="pill">TAKE A BREATHER</span>
+          <h2>Bunny<br /><em>break.</em></h2>
+          <p>Your next carrot can wait.</p>
+          <button id="resume" class="primary">
+            Keep bouncing <span>▶</span>
+          </button>
+        </div>
+      </section>
+      <footer id="controls" class="hidden">
+        <div class="aim-controls" aria-label="Jump settings">
+          <label for="height"
+            ><span>HEIGHT <output id="heightValue">50%</output></span
+            ><input id="height" type="range" min="0" max="100" value="50"
+          /></label>
+          <label for="speed"
+            ><span>SPEED <output id="speedValue">38%</output></span
+            ><input id="speed" type="range" min="0" max="100" value="38"
+          /></label>
+        </div>
+        <div class="hop-tip" id="hopTip">HOLD TO AIM · RELEASE TO HOP</div>
+        <button id="hop" aria-label="Hold to aim your jump, release to hop">
+          <span id="hopFill"></span
+          ><span class="hop-label"
+            ><span class="hop-symbol">⌁</span
+            ><span id="hopText">HOP!</span></span
+          >
+        </button>
+        <div class="footer-meta">
+          <span>FALLING IS PART OF THE FUN.</span
+          ><span>BEST <b id="hudBest">0</b></span>
+        </div>
+      </footer>
+      <div class="desktop-hint">SPACE TO HOP <span>·</span> P TO PAUSE</div>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
