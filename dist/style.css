@@ -733,7 +733,7 @@ footer {
 
 .level-hud {
   position: absolute;
-  top: 188px;
+  top: max(218px, calc(env(safe-area-inset-top) + 194px));
   left: 32px;
   display: flex;
   flex-direction: column;

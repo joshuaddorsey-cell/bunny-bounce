@@ -3,6 +3,6 @@
   "appName": "Bunny Bounce",
   "webDir": "dist",
   "backgroundColor": "#bce4ed",
-  "ios": { "contentInset": "always", "backgroundColor": "#bce4ed" },
+  "ios": { "contentInset": "never", "backgroundColor": "#bce4ed" },
   "android": { "backgroundColor": "#bce4ed", "allowMixedContent": false }
 }
