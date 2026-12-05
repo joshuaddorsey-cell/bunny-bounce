@@ -2,6 +2,7 @@ import { RULES, clamp, velocityForSettings } from "./game/rules.js";
 import { createWorld, hop, updateWorld } from "./game/world.js";
 import { createRenderer } from "./game/draw.js";
 import { LEVELS, levelRules } from "./game/levels.js";
+import { createMusic } from "./game/music.js";
 
 const element = (id) => document.getElementById(id);
 const renderer = createRenderer(element("world"));
@@ -16,6 +17,8 @@ let difficulty = "classic";
 let unlockedLevel = 1;
 let soundEnabled = false;
 let audio;
+let music;
+let musicEnabled = false;
 let lastFrame = performance.now();
 let animationTime = 0;
 let toastUntil = 0;
@@ -86,7 +89,34 @@ function showScreen(next) {
     "aria-label",
     next === "paused" ? "Resume game" : "Pause game",
   );
+  syncMusic();
 }
+
+function ensureAudio() {
+  audio ||= new (window.AudioContext || window.webkitAudioContext)();
+  music ||= createMusic(audio);
+  audio.resume();
+}
+
+function syncMusic() {
+  if (!music) return;
+  if (musicEnabled && screen !== "paused" && !document.hidden) music.start();
+  else music.stop();
+}
+
+element("music").addEventListener("click", () => {
+  musicEnabled = !musicEnabled;
+  if (musicEnabled) ensureAudio();
+  element("music").innerHTML = musicEnabled
+    ? "♫"
+    : '♫<span class="slash">/</span>';
+  element("music").setAttribute(
+    "aria-label",
+    musicEnabled ? "Turn music off" : "Turn music on",
+  );
+  element("music").setAttribute("aria-pressed", String(musicEnabled));
+  syncMusic();
+});
 
 function startGame(
   level = Number(element("startLevel").value) || 1,
@@ -256,6 +286,7 @@ document.addEventListener("keyup", (event) => {
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && screen === "playing") togglePause();
+  syncMusic();
 });
 // Losing window focus cancels an unfinished charge; visibility changes pause the run.
 // Embedded previews can briefly move focus while the game remains visible.
@@ -319,12 +350,11 @@ element("resume").addEventListener("click", togglePause);
 element("sound").addEventListener("click", () => {
   soundEnabled = !soundEnabled;
   if (soundEnabled) {
-    audio ||= new (window.AudioContext || window.webkitAudioContext)();
-    audio.resume();
+    ensureAudio();
   }
   element("sound").innerHTML = soundEnabled
-    ? "♪"
-    : '♪<span class="slash">/</span>';
+    ? "FX"
+    : 'FX<span class="slash">/</span>';
   element("sound").setAttribute(
     "aria-label",
     soundEnabled ? "Turn sound off" : "Turn sound on",

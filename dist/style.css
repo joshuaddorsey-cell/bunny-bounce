@@ -797,13 +797,28 @@ footer {
   .intro-footer {
     margin-top: 10px;
   }
-  .level-hud {
-    top: 156px;
-  }
   .intro-content h1 {
     font-size: 55px;
     margin: 15px 0;
   }
 }
 
-.legal-links { display:flex;justify-content:center;gap:12px;margin-top:13px;font-size:11px;color:#526d78; } .legal-links a{color:inherit;}
+.legal-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 13px;
+  font-size: 11px;
+  color: #526d78;
+}
+.legal-links a {
+  color: inherit;
+}
+
+#sound {
+  font-size: 13px;
+  font-weight: 800;
+}
+.tools {
+  gap: 6px;
+}
