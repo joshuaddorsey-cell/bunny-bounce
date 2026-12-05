@@ -1,0 +1,58 @@
+name: Mobile release checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - name: Install locked dependencies and test gameplay
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm test
+          node node_modules/@capacitor/cli/bin/capacitor sync ios
+      - name: Build iPhone simulator app
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/simulator CODE_SIGNING_ALLOWED=NO build > simulator-build.log 2>&1 || { tail -100 simulator-build.log; exit 1; }
+      - name: Launch simulator and capture native app
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(x["udid"] for group in reversed(list(d["devices"].values())) for x in group if "iPhone" in x["name"]))')
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" build/simulator/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$DEVICE" com.josh.bunnybounce
+          sleep 8
+          mkdir -p build/screenshots
+          xcrun simctl io "$DEVICE" screenshot build/screenshots/iphone-launch.png
+          xcrun simctl spawn "$DEVICE" launchctl list | grep com.josh.bunnybounce
+      - name: Compile unsigned device release and inspect privacy resources
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/device CODE_SIGNING_ALLOWED=NO build > device-build.log 2>&1 || { tail -100 device-build.log; exit 1; }
+          test -f build/device/Build/Products/Release-iphoneos/App.app/PrivacyInfo.xcprivacy
+          plutil -lint build/device/Build/Products/Release-iphoneos/App.app/PrivacyInfo.xcprivacy
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' build/device/Build/Products/Release-iphoneos/App.app/Info.plist
+      - name: Upload verification artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-verification
+          path: |
+            build/screenshots
+            simulator-build.log
+            device-build.log
+          retention-days: 14

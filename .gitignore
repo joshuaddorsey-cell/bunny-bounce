@@ -5,3 +5,14 @@ node_modules/
 .env.*
 work/
 .sites-local/
+android/.gradle/
+android/.idea/
+android/local.properties
+android/**/build/
+ios/App/Pods/
+ios/App/build/
+ios/App/DerivedData/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision

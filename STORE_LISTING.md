@@ -1,0 +1,45 @@
+# Bunny Bounce — first release preparation
+
+## Identity
+
+- Display name: Bunny Bounce
+- Android application ID and proposed Apple bundle ID: `com.josh.bunnybounce`
+- Version: 1.0 / build 1
+- Category: Games / Casual (Apple secondary: Action)
+- Business model prepared: free, no ads, no purchases
+- Apple subtitle: Little bunny. Big adventures.
+- Google short description: Hop across bouncy balls, collect carrots, and dodge birds in eight gardens.
+
+## Description
+
+Meet a little bunny with a big appetite for adventure.
+
+Hop across colorful bouncy balls, collect floating carrots, and explore eight increasingly tricky gardens. You control both jump height and forward speed. Make a careful leap, land on the next ball, and keep your run going. Miss a ball and it is time for another try!
+
+- Eight short levels with wider gaps, smaller targets, and bigger height changes.
+- Flying birds to avoid in later levels. Rest safely on a ball and choose your moment.
+- Classic mode with an aiming path and landing target.
+- Hard mode with no guides: trust your timing and your hop.
+- Carrot points, landing points, and bonuses for time spent hopping.
+- Separate local best scores and level unlocks for each mode.
+- Play offline. No ads, accounts, or in-app purchases.
+
+Six successful landings complete a level. Reach Moonlight Summit and see how far your bunny can go.
+
+## Keywords (Apple)
+
+bunny,rabbit,jump,hop,carrot,ball,platform,casual,offline,arcade
+
+## Review notes draft
+
+No login is required. The app bundles all game assets and fonts and works offline. Start in Classic or Hard mode, choose an unlocked level, and tap Let's bounce. Adjust Height and Speed using the sliders; tap Hop to jump. Holding and dragging the game/button is an alternative input. Six landings unlock the next level. Birds appear in levels 5–8. A perched bunny is safe from birds. The game saves only local progress and scores. No ads, analytics, purchases, user-generated content, or sensitive permissions.
+
+## Disclosure preparation
+
+Native app: no developer-collected data, tracking, advertising, account creation, purchases, chat, user content, gambling, or realistic violence. Local progress is on-device only. Email support is user-initiated outside the game. Review the final store questionnaires against the shipped binary rather than blindly copying answers. The final age rating is assigned by each store's questionnaire.
+
+Public privacy/support pages are in `dist/privacy.html` and `dist/support.html`. Use their verified public hosting URLs in store records. The private preview URL is not a substitute for public support pages.
+
+## Remaining publishing gates
+
+Confirm Apple bundle registration and app record; distribution signing/provisioning and an uploaded signed IPA; Apple screenshots and final declarations; Google app record, upload key and signed AAB; device testing, listing screenshots, content rating/data-safety forms, and any required Google closed testing. Neither app-store publication nor review approval is implied by a successful build.
