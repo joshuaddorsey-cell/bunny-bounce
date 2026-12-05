@@ -4,12 +4,26 @@ import {
   scoreFor,
   segmentTouchesCircle,
 } from "./rules.js";
+import { levelRules } from "./levels.js";
 
 const BALL_COLORS = ["#ef92ac", "#f9be60", "#9d99d1", "#83c7bc", "#85b8de"];
 
-export function createWorld(random = Math.random) {
+export function createWorld(random = Math.random, level = 1, carry = null) {
   const world = {
     random,
+    level,
+    levelHops: 0,
+    levelComplete: false,
+    elapsed: 0,
+    hazards:
+      level >= 5
+        ? Array.from({ length: level >= 7 ? 2 : 1 }, (_, i) => ({
+            x: 530 + i * 290,
+            y: 305 + i * 40,
+            vx: -(55 + level * 4),
+            phase: i * 2,
+          }))
+        : [],
     bunny: { x: 100, y: 420, vx: 0, vy: 0, onBall: 0, squash: 0 },
     balls: [{ x: 100, y: 480, radius: 42, color: BALL_COLORS[0], bounce: 0 }],
     carrots: [],
@@ -24,6 +38,13 @@ export function createWorld(random = Math.random) {
     events: [],
   };
   world.bunny.y = world.balls[0].y - world.balls[0].radius - RULES.bunnyRadius;
+  if (carry) {
+    world.activeSeconds = carry.activeSeconds;
+    world.hops = carry.hops;
+    world.collected = carry.collected;
+    world.bonusCount = carry.bonusCount;
+    world.score = carry.score;
+  }
   extendWorld(world);
   return world;
 }
@@ -32,13 +53,12 @@ function extendWorld(world) {
   while (world.balls.at(-1).x < world.bunny.x + 1300) {
     const previous = world.balls.at(-1);
     const index = world.balls.length;
-    // The first hops are forgiving. Later gaps require a little charge, but remain reachable.
-    const gap =
-      index < 3 ? 155 + world.random() * 15 : 160 + world.random() * 65;
+    const rules = levelRules(world.level);
+    const gap = rules.gap + world.random() * rules.gapSpread;
     const ball = {
       x: previous.x + gap,
-      y: 480 + (world.random() - 0.5) * 45,
-      radius: index < 4 ? 40 : 32 + world.random() * 10,
+      y: 480 + (world.random() - 0.5) * rules.elevation,
+      radius: rules.radius,
       color: BALL_COLORS[index % BALL_COLORS.length],
       bounce: 0,
     };
@@ -61,7 +81,8 @@ function extendWorld(world) {
 }
 
 export function hop(world, heldSeconds, aimedVelocity = null) {
-  if (world.dead || world.bunny.onBall === null) return false;
+  if (world.dead || world.levelComplete || world.bunny.onBall === null)
+    return false;
   const velocity = aimedVelocity || jumpVelocity(heldSeconds);
   world.bunny.vx = velocity.x;
   world.bunny.vy = velocity.y;
@@ -100,9 +121,16 @@ function burst(world, x, y, color, count = 9) {
 }
 
 export function updateWorld(world, dt) {
-  if (world.dead) return;
+  if (world.dead || world.levelComplete) return;
   const bunny = world.bunny;
   const previous = { x: bunny.x, y: bunny.y };
+  world.elapsed += dt;
+  for (const bird of world.hazards) {
+    bird.previousX = bird.x;
+    bird.x += bird.vx * dt;
+    if (bird.x < world.camera - 120)
+      bird.x = Math.max(world.camera + 650, bunny.x + 500);
+  }
   // Only time in flight earns survival points. Sitting on the first ball cannot farm a score.
   if (bunny.onBall === null) {
     world.activeSeconds += dt;
@@ -127,8 +155,13 @@ export function updateWorld(world, dt) {
         bunny.squash = 1;
         ball.bounce = 1;
         world.hops++;
+        world.levelHops++;
         burst(world, bunny.x, landingY + 18, "#fff8e9", 7);
         world.events.push({ type: "land" });
+        if (world.levelHops >= levelRules(world.level).hops) {
+          world.levelComplete = true;
+          world.events.push({ type: "levelComplete" });
+        }
         break;
       }
     }
@@ -142,6 +175,25 @@ export function updateWorld(world, dt) {
         world.collected++;
         burst(world, carrot.x, carrot.y, "#f6b34c");
         world.events.push({ type: "carrot", x: carrot.x, y: carrot.y });
+      }
+    }
+    // Perched bunnies are safe. In flight, sweep relative movement so fast birds cannot tunnel through.
+    for (const bird of world.hazards) {
+      const birdY = bird.y + Math.sin(world.elapsed * 1.5 + bird.phase) * 12;
+      const relativeStart = {
+        x: previous.x - bird.previousX,
+        y: previous.y - birdY,
+      };
+      const relativeEnd = { x: bunny.x - bird.x, y: bunny.y - birdY };
+      if (
+        bunny.onBall === null &&
+        segmentTouchesCircle(relativeStart, relativeEnd, { x: 0, y: 0 }, 29)
+      ) {
+        world.dead = true;
+        world.deathReason = "bird";
+        world.levelComplete = false;
+        world.events.push({ type: "fall" });
+        break;
       }
     }
   }
@@ -181,7 +233,7 @@ export function updateWorld(world, dt) {
   world.carrots = world.carrots.filter(
     (carrot) => carrot.x > world.camera - 100,
   );
-  if (bunny.y > 830) {
+  if (bunny.y > 830 && !world.dead) {
     world.dead = true;
     world.events.push({ type: "fall" });
   }

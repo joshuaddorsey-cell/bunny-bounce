@@ -1,6 +1,7 @@
 import { RULES, clamp, velocityForSettings } from "./game/rules.js";
 import { createWorld, hop, updateWorld } from "./game/world.js";
 import { createRenderer } from "./game/draw.js";
+import { LEVELS, levelRules } from "./game/levels.js";
 
 const element = (id) => document.getElementById(id);
 const renderer = createRenderer(element("world"));
@@ -12,6 +13,7 @@ let pointerOrigin = null;
 let settings = { height: 0.5, speed: 0.38 };
 let best = 0;
 let difficulty = "classic";
+let unlockedLevel = 1;
 let soundEnabled = false;
 let audio;
 let lastFrame = performance.now();
@@ -41,6 +43,31 @@ function selectMode(mode) {
   element("hardMode").setAttribute("aria-pressed", String(mode === "hard"));
   element("modeBadge").textContent = mode === "hard" ? "HARD MODE" : "CLASSIC";
   loadBest();
+  refreshLevels();
+}
+
+function refreshLevels() {
+  unlockedLevel = 1;
+  try {
+    unlockedLevel = clamp(
+      Number(localStorage.getItem("bunny-bounce-unlocked-" + difficulty)) || 1,
+      1,
+      LEVELS.length,
+    );
+  } catch {}
+  const selected = Math.min(
+    Number(element("startLevel").value) || 1,
+    unlockedLevel,
+  );
+  element("startLevel").replaceChildren(
+    ...LEVELS.slice(0, unlockedLevel).map((level, index) => {
+      const option = document.createElement("option");
+      option.value = index + 1;
+      option.textContent = `${index + 1} · ${level.name}`;
+      return option;
+    }),
+  );
+  element("startLevel").value = selected;
 }
 element("classicMode").addEventListener("click", () => selectMode("classic"));
 element("hardMode").addEventListener("click", () => selectMode("hard"));
@@ -49,10 +76,11 @@ selectMode("classic");
 
 function showScreen(next) {
   screen = next;
-  for (const name of ["intro", "end", "paused"])
+  for (const name of ["intro", "end", "paused", "level"])
     element(name).classList.toggle("hidden", name !== next);
   element("controls").classList.toggle("hidden", next !== "playing");
-  element("pause").disabled = next === "intro" || next === "end";
+  element("pause").disabled = !["playing", "paused"].includes(next);
+  element("levelHud").classList.toggle("hidden", next !== "playing");
   element("pause").textContent = next === "paused" ? "▶" : "Ⅱ";
   element("pause").setAttribute(
     "aria-label",
@@ -60,8 +88,11 @@ function showScreen(next) {
   );
 }
 
-function startGame() {
-  world = createWorld();
+function startGame(
+  level = Number(element("startLevel").value) || 1,
+  carry = null,
+) {
+  world = createWorld(Math.random, level, carry);
   heldSeconds = null;
   inputPointer = null;
   settings = { height: 0.5, speed: 0.38 };
@@ -70,11 +101,15 @@ function startGame() {
   bonusUntil = 0;
   element("toast").classList.remove("show");
   element("bonus").classList.remove("show");
+  element("toast").textContent = "";
   showScreen("playing");
   updateHud();
 }
 
 function updateHud() {
+  element("levelName").textContent = levelRules(world.level).name;
+  element("levelProgress").textContent =
+    `LEVEL ${world.level} · ${world.levelHops} / ${levelRules(world.level).hops} HOPS${world.level >= 5 ? " · WATCH FOR BIRDS" : ""}`;
   element("score").textContent = world.score;
   element("carrots").textContent = world.collected;
   element("time").textContent = Math.floor(world.activeSeconds) + "s";
@@ -117,11 +152,13 @@ function finishGame() {
       ? "NEW PERSONAL BEST!"
       : "A LITTLE PRACTICE GOES A LONG WAY";
   element("endMessage").textContent =
-    world.hops === 0
-      ? difficulty === "hard"
-        ? "Try adjusting height and speed. You’ll find your rhythm."
-        : "Adjust height and speed. Aim for the green landing ring."
-      : "Those carrots aren’t going to collect themselves.";
+    world.deathReason === "bird"
+      ? "A bird caught your hop! Try a different height or wait for it to pass."
+      : world.hops === 0
+        ? difficulty === "hard"
+          ? "Try adjusting height and speed. You’ll find your rhythm."
+          : "Adjust height and speed. Aim for the green landing ring."
+        : "Those carrots aren’t going to collect themselves.";
   heldSeconds = null;
   inputPointer = null;
   showScreen("end");
@@ -233,8 +270,50 @@ element("play").addEventListener("click", (event) => {
 });
 element("again").addEventListener("click", (event) => {
   event.currentTarget.blur();
-  startGame();
+  startGame(world.level);
 });
+element("nextLevel").addEventListener("click", () => {
+  if (world.level >= LEVELS.length) {
+    refreshLevels();
+    showScreen("intro");
+    return;
+  }
+  startGame(world.level + 1, world);
+});
+element("levelMenu").addEventListener("click", () => {
+  refreshLevels();
+  showScreen("intro");
+});
+
+function completeLevel() {
+  heldSeconds = null;
+  inputPointer = null;
+  unlockedLevel = Math.max(
+    unlockedLevel,
+    Math.min(LEVELS.length, world.level + 1),
+  );
+  best = Math.max(best, world.score);
+  try {
+    localStorage.setItem(
+      "bunny-bounce-unlocked-" + difficulty,
+      String(unlockedLevel),
+    );
+    localStorage.setItem("bunny-bounce-best-" + difficulty, String(best));
+  } catch {}
+  element("hudBest").textContent = best;
+  element("completeBadge").textContent = `LEVEL ${world.level} COMPLETE`;
+  element("levelScore").textContent = world.score;
+  const finished = world.level === LEVELS.length;
+  const next = levelRules(world.level + 1);
+  element("nextDescription").textContent = finished
+    ? "You mastered all eight gardens! Try them in Hard Mode or chase a new best score."
+    : `Next: ${next.name}.${world.level + 1 >= 5 ? " Watch for birds crossing your path. You’re safe while perched." : " Six more hops to the next garden."}`;
+  element("nextLevel").textContent = finished
+    ? "Back to levels"
+    : `Level ${world.level + 1} · ${next.name}`;
+  refreshLevels();
+  showScreen("level");
+}
 element("pause").addEventListener("click", togglePause);
 element("resume").addEventListener("click", togglePause);
 element("sound").addEventListener("click", () => {
@@ -279,6 +358,10 @@ function processEvents() {
     }
     if (event.type === "land") tone(310, 0.08);
     if (event.type === "jump") tone(440, 0.09);
+    if (event.type === "levelComplete" && !world.dead) {
+      tone(1000, 0.3);
+      completeLevel();
+    }
     if (event.type === "bonus") {
       tone(1100, 0.25);
       element("bonus").classList.add("show");
@@ -300,7 +383,7 @@ function frame(now) {
     if (heldSeconds !== null) heldSeconds = Math.min(0.75, heldSeconds + dt);
     // Fixed small steps make collision behavior consistent on 30/60/120 Hz phones.
     const steps = Math.max(1, Math.ceil(dt / (1 / 120)));
-    for (let i = 0; i < steps && !world.dead; i++)
+    for (let i = 0; i < steps && !world.dead && !world.levelComplete; i++)
       updateWorld(world, dt / steps);
     processEvents();
     updateHud();

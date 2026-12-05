@@ -27,7 +27,7 @@
         <a class="brand" href="./" aria-label="Bunny Bounce home"
           ><img src="icon.svg" alt="Little bunny icon" /><span
             >BUNNY<br />BOUNCE<span class="edition"
-              >PLAYABLE PROTOTYPE</span
+              >EIGHT GARDENS TO EXPLORE</span
             ></span
           ></a
         >
@@ -50,6 +50,10 @@
         <div id="bonus" class="bonus">SURVIVAL BONUS +50</div>
       </section>
       <div id="toast" role="status"></div>
+      <div id="levelHud" class="level-hud hidden">
+        <strong id="levelName">Bunny Meadow</strong
+        ><span id="levelProgress">LEVEL 1 · 0 / 6 HOPS</span>
+      </div>
       <section id="intro" class="overlay">
         <div class="intro-content">
           <div class="pill"><i></i> A LITTLE LEAP OF FAITH</div>
@@ -70,6 +74,12 @@
               <strong>Hard</strong><span>No guides. Trust your hop.</span>
             </button>
           </div>
+          <label class="level-select" for="startLevel"
+            >STARTING LEVEL
+            <select id="startLevel">
+              <option value="1">1 · Bunny Meadow</option>
+            </select></label
+          >
           <button id="play" class="primary">
             Let’s bounce <span>▶</span>
           </button>
@@ -80,6 +90,7 @@
           <div class="intro-footer">
             <span>🥕 CATCH CARROTS</span><span>✦ SURVIVE FOR BONUSES</span>
           </div>
+          <nav class="legal-links" aria-label="Help and privacy"><a href="privacy.html">Privacy</a><span>·</span><a href="support.html">Help</a><span>·</span><span>v1.0</span></nav>
         </div>
       </section>
       <section id="end" class="overlay hidden">
@@ -115,6 +126,20 @@
           <button id="resume" class="primary">
             Keep bouncing <span>▶</span>
           </button>
+        </div>
+      </section>
+      <section id="level" class="overlay hidden">
+        <div class="result">
+          <span class="pill" id="completeBadge">LEVEL COMPLETE</span>
+          <h2>Nice<br /><em>hopping!</em></h2>
+          <p id="nextDescription">The next garden is waiting.</p>
+          <div class="result-score">
+            <span class="eyebrow">RUN SCORE</span
+            ><strong id="levelScore">0</strong>
+          </div>
+          <button id="nextLevel" class="primary">
+            Next level <span>▶</span></button
+          ><button id="levelMenu" class="text-button">Back to levels</button>
         </div>
       </section>
       <footer id="controls" class="hidden">

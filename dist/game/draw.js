@@ -233,6 +233,31 @@ export function createRenderer(canvas) {
       ellipse(item.x, item.y + 5, 20, 20, "#fff9d344");
       carrot(item.x, item.y + float, Math.sin(time + item.phase) * 0.12);
     }
+    for (const bird of world.hazards) {
+      const y = bird.y + Math.sin(world.elapsed * 1.5 + bird.phase) * 12;
+      context.save();
+      context.translate(bird.x, y);
+      ellipse(0, 0, 17, 11, "#699eb5");
+      ellipse(-10, -6, 10, 10, "#80b4c5");
+      context.fillStyle = "#edb955";
+      context.beginPath();
+      context.moveTo(-18, -7);
+      context.lineTo(-29, -3);
+      context.lineTo(-17, 0);
+      context.fill();
+      ellipse(-13, -8, 1.8, 2, "#263d4b");
+      context.save();
+      context.rotate(Math.sin(time * 15 + bird.phase) * 0.7);
+      ellipse(5, -10, 8, 18, "#a6cfda");
+      context.restore();
+      context.fillStyle = "#699eb5";
+      context.beginPath();
+      context.moveTo(12, -3);
+      context.lineTo(27, -10);
+      context.lineTo(23, 5);
+      context.fill();
+      context.restore();
+    }
 
     if (
       showGuides &&

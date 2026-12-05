@@ -1,4 +1,21 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap");
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/dm-sans-400.ttf");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/dm-sans-700.ttf");
+}
+@font-face {
+  font-family: "Fredoka";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/fredoka-600.ttf");
+}
 :root {
   font-family: "DM Sans", system-ui, sans-serif;
   color: #253d4a;
@@ -713,3 +730,80 @@ footer {
     font-size: 62px;
   }
 }
+
+.level-hud {
+  position: absolute;
+  top: 188px;
+  left: 32px;
+  display: flex;
+  flex-direction: column;
+  color: #426571;
+  pointer-events: none;
+  gap: 4px;
+}
+.level-hud strong {
+  font:
+    500 19px "Fredoka",
+    sans-serif;
+}
+.level-hud span {
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+.level-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: min(310px, 100%);
+  margin: 0 auto 13px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.level-select select {
+  max-width: 205px;
+  background: #fff9e9;
+  border: 1px solid #95b5af;
+  border-radius: 10px;
+  padding: 7px;
+  color: #355563;
+  font:
+    600 12px "DM Sans",
+    sans-serif;
+}
+@media (max-width: 600px) {
+  .level-hud {
+    top: 177px;
+    left: 23px;
+  }
+  .level-hud strong {
+    font-size: 16px;
+  }
+  .level-hud span {
+    font-size: 8px;
+  }
+}
+@media (max-height: 760px) {
+  .hero-bunny,
+  .hero-bunny img {
+    height: 45px;
+    width: 45px;
+  }
+  .instructions {
+    margin-top: 12px;
+  }
+  .intro-footer {
+    margin-top: 10px;
+  }
+  .level-hud {
+    top: 156px;
+  }
+  .intro-content h1 {
+    font-size: 55px;
+    margin: 15px 0;
+  }
+}
+
+.legal-links { display:flex;justify-content:center;gap:12px;margin-top:13px;font-size:11px;color:#526d78; } .legal-links a{color:inherit;}
