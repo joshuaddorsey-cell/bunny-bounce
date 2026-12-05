@@ -45,11 +45,11 @@ Public privacy/support pages are in `dist/privacy.html` and `dist/support.html`.
 ## Release status — December 4, 2026
 
 - Apple app 6843200085: build 3 submitted, **Waiting for Review**. Automatic release after approval is enabled. Published privacy label: Data Not Collected. Verified native iPhone/iPad screenshots uploaded. Free distribution configured; China mainland excluded.
-- Google Play app 4973234547960393629: signed version code 1 submitted to Closed testing — Alpha. Publishing overview confirms **Changes in review**. Managed publishing is off. Listing and app-content declarations completed.
-- Closed-test access is configured for testers-community@googlegroups.com across 177 countries/regions and the rest of world. Testing link: https://play.google.com/apps/testing/com.josh.bunnybounce (not available until Google publishes the test).
-- Tester recruitment: 200 Moons observed in Testers Community. No Moons spent and no Bunny Bounce tester recruitment claimed while the test is unavailable. Start recruitment only after verifying accessible test distribution.
+- Google Play app 4973234547960393629: signed version code 1 **published to Closed testing — Alpha**. Publishing overview confirms publication December 4. Listing and app-content declarations completed.
+- Closed-test access is configured for testers-community@googlegroups.com across 177 countries/regions and the rest of world. Live testing link: https://play.google.com/apps/testing/com.josh.bunnybounce. Verified invitation displays the correct game, developer, testing group, and Become a tester button.
+- Tester recruitment: Bunny Bounce posted December 4 in Testers Community using the 60-credit Community Testing plan. Balance changed from 200 to 140 Moons. Listing verified in community feed and App Details, with controls/testing instructions. Initial count: 0 testers. Service advertises 12 testers within 36 hours; that is not a verified recruitment count or a production-access guarantee.
 - Public policies: https://joshuaddorsey-cell.github.io/bunny-bounce/privacy.html and https://joshuaddorsey-cell.github.io/bunny-bounce/support.html.
 - Native verification passed: https://github.com/joshuaddorsey-cell/bunny-bounce/actions/runs/47464613536. Eleven gameplay tests, iPhone/iPad simulator launches and rendered gameplay, unsigned device release compilation, and privacy resources checked.
 - Signed Apple build 3 upload passed: https://github.com/joshuaddorsey-cell/universe-lab/actions/runs/47464636192. Isolated Bunny release workflow uses existing signing secrets; unrelated app code was not changed.
 
-Store review approval and Google production eligibility remain external gates. Neither app is claimed publicly released by this checkpoint.
+Apple review approval and Google production eligibility remain external gates. Google distribution is a closed test, not public production release. A continuous eligible closed test and Google's production-access decision are still required.
