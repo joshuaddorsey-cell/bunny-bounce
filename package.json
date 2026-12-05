@@ -1,0 +1,11 @@
+{
+  "name": "bunny-bounce",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A touch-first bunny hopping game prototype.",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.js"
+  }
+}
