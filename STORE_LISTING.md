@@ -4,8 +4,8 @@
 
 - Store title: Bunny Bounce: Carrot Quest (approved by the owner)
 - Phone display name: Bunny Bounce
-- Android application ID and proposed Apple bundle ID: `com.josh.bunnybounce`
-- Version: 1.0 / build 1
+- Android application ID and Apple bundle ID: `com.josh.bunnybounce`
+- Android: 1.0.0 / version code 1. Apple: 1.0 / build 3.
 - Category: Games / Casual (Apple secondary: Action)
 - Business model prepared: free, no ads, no purchases
 - Apple subtitle: Little bunny. Big adventures.
@@ -42,6 +42,14 @@ Native app: no developer-collected data, tracking, advertising, account creation
 
 Public privacy/support pages are in `dist/privacy.html` and `dist/support.html`. Use their verified public hosting URLs in store records. The private preview URL is not a substitute for public support pages.
 
-## Remaining publishing gates
+## Release status — December 4, 2026
 
-Confirm Apple bundle registration and app record; distribution signing/provisioning and an uploaded signed IPA; Apple screenshots and final declarations; Google app record, upload key and signed AAB; device testing, listing screenshots, content rating/data-safety forms, and any required Google closed testing. Neither app-store publication nor review approval is implied by a successful build.
+- Apple app 6843200085: build 3 submitted, **Waiting for Review**. Automatic release after approval is enabled. Published privacy label: Data Not Collected. Verified native iPhone/iPad screenshots uploaded. Free distribution configured; China mainland excluded.
+- Google Play app 4973234547960393629: signed version code 1 submitted to Closed testing — Alpha. Publishing overview confirms **Changes in review**. Managed publishing is off. Listing and app-content declarations completed.
+- Closed-test access is configured for testers-community@googlegroups.com across 177 countries/regions and the rest of world. Testing link: https://play.google.com/apps/testing/com.josh.bunnybounce (not available until Google publishes the test).
+- Tester recruitment: 200 Moons observed in Testers Community. No Moons spent and no Bunny Bounce tester recruitment claimed while the test is unavailable. Start recruitment only after verifying accessible test distribution.
+- Public policies: https://joshuaddorsey-cell.github.io/bunny-bounce/privacy.html and https://joshuaddorsey-cell.github.io/bunny-bounce/support.html.
+- Native verification passed: https://github.com/joshuaddorsey-cell/bunny-bounce/actions/runs/47464613536. Eleven gameplay tests, iPhone/iPad simulator launches and rendered gameplay, unsigned device release compilation, and privacy resources checked.
+- Signed Apple build 3 upload passed: https://github.com/joshuaddorsey-cell/universe-lab/actions/runs/47464636192. Isolated Bunny release workflow uses existing signing secrets; unrelated app code was not changed.
+
+Store review approval and Google production eligibility remain external gates. Neither app is claimed publicly released by this checkpoint.
